@@ -1,12 +1,16 @@
 import { useState } from 'react'
 
-export const CardSearcher = () => {
+type CardSearcherProps = {
+  onSearch: (term: string) => void;
+};
+
+export const CardSearcher = ({ onSearch }: CardSearcherProps) => {
     const [searchTerm, setSearchTerm] = useState('');
-    const [searchResults, setSearchResults] = useState('');
 
     const handleSearch = () => {
-     setSearchResults(searchTerm); // For now, just set the search term as the result
-    }
+        onSearch(searchTerm);
+    };
+
   return (
     <div>
       <input 
@@ -17,9 +21,7 @@ export const CardSearcher = () => {
       />
       <button onClick={handleSearch}>Search</button>
 
-      <ul>
-        <li>{searchResults}</li>
-      </ul>
+     
     </div>
   );
 }
