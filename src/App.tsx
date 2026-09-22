@@ -1,20 +1,18 @@
-import { useState } from 'react'
-import './App.css'
 import { Header } from './components/Header'
 import { CardSearcher } from './components/CardSearcher'
 import { ShowCards } from './components/ShowCards'
-function App() {
-const [searchTerm, setSearchTerm] = useState('');
+import { useCards } from './hooks/useCards'
 
-  const onSearch = (input: string) =>{
-    setSearchTerm(input)  
-  } 
+function App() {
+  const { cards, loading, error, searchCards } = useCards()
 
   return (
     <>
       <Header />
-      <CardSearcher onSearch={onSearch} />
-      <ShowCards cards={searchTerm} />
+      <CardSearcher onSearch={searchCards} />
+      {loading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
+      <ShowCards cards={cards} />
     </>
   )
 }
