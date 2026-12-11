@@ -1,0 +1,39 @@
+.album-viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.album-sheet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(100%, 420px);
+  padding: 16px;
+  border-radius: 6px;
+  background: #2b2f3a;
+  box-shadow: inset 0 0 0 2px #3c4252;
+}
+
+/* Proporción de una carta TCG: 63 × 88 mm. */
+.card-slot {
+  aspect-ratio: 63 / 88;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+
+.card-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-viewer__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}

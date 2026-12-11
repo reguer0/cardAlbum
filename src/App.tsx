@@ -1,8 +1,18 @@
 import { Header } from './components/Header'
 import { useHashRoute } from './hooks/useHashRoute'
+import type { Route } from './lib/route'
+import { AlbumDetailPage } from './pages/AlbumDetailPage'
+import { AlbumsPage } from './pages/AlbumsPage'
 import { RequireSession } from './pages/RequireSession'
 import { SearchPage } from './pages/SearchPage'
-import { AlbumsPage } from './pages/AlbumsPage'
+
+function renderPrivateRoute(route: Exclude<Route, { name: 'search' }>, userId: string) {
+  return route.name === 'album' ? (
+    <AlbumDetailPage key={route.albumId} albumId={route.albumId} />
+  ) : (
+    <AlbumsPage userId={userId} />
+  )
+}
 
 function App() {
   const route = useHashRoute()
@@ -13,9 +23,7 @@ function App() {
       {route.name === 'search' ? (
         <SearchPage />
       ) : (
-        <RequireSession>
-          {(userId) => <AlbumsPage userId={userId} />}
-        </RequireSession>
+        <RequireSession>{(userId) => renderPrivateRoute(route, userId)}</RequireSession>
       )}
     </>
   )

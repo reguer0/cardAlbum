@@ -1,3 +1,5 @@
 export { AlbumList } from './components/AlbumList'
+export { AlbumViewer } from './components/AlbumViewer'
 export { CreateAlbumForm } from './components/CreateAlbumForm'
+export { useAlbum } from './hooks/useAlbum'
 export { useAlbums } from './hooks/useAlbums'
