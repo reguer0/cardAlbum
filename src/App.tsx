@@ -2,6 +2,7 @@ import { Header } from './components/Header'
 import { useHashRoute } from './hooks/useHashRoute'
 import { RequireSession } from './pages/RequireSession'
 import { SearchPage } from './pages/SearchPage'
+import { AlbumsPage } from './pages/AlbumsPage'
 
 function App() {
   const route = useHashRoute()
@@ -13,12 +14,7 @@ function App() {
         <SearchPage />
       ) : (
         <RequireSession>
-          {() => (
-            <main>
-              <h2>Mis álbumes</h2>
-              <p>Todavía no tienes álbumes.</p>
-            </main>
-          )}
+          {(userId) => <AlbumsPage userId={userId} />}
         </RequireSession>
       )}
     </>
