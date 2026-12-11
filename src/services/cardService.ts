@@ -1,3 +1,4 @@
+import { pokemonTcgApiKey } from '../config/env'
 import type { Card, PokemonApiResponse, PokemonCardRaw } from '../types/types'
 
 const API_URL = 'https://api.pokemontcg.io/v2/cards'
@@ -12,8 +13,7 @@ const mapRawCard = (raw: PokemonCardRaw): Card => ({
 
 const buildHeaders = (): Headers => {
   const headers = new Headers()
-  const apiKey = import.meta.env.VITE_POKEMON_TCG_API_KEY as string | undefined
-  if (apiKey) headers.set('X-Api-Key', apiKey)
+  if (pokemonTcgApiKey) headers.set('X-Api-Key', pokemonTcgApiKey)
   return headers
 }
 
