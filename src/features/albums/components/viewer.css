@@ -6,10 +6,11 @@
 }
 
 .album-sheet {
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  width: min(100%, 420px);
+  width: 100%;
   padding: 16px;
   border-radius: 6px;
   background: #2b2f3a;
@@ -65,4 +66,70 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Giro de hoja: la hoja rota 180° sobre su borde izquierdo (el lomo). */
+.flip-stage {
+  position: relative;
+  width: min(100%, 420px);
+  perspective: 1600px;
+}
+
+.flip-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: 600ms ease-in-out forwards;
+}
+
+.flip-leaf--forward {
+  animation-name: leaf-forward;
+}
+
+.flip-leaf--back {
+  animation-name: leaf-back;
+}
+
+.flip-leaf__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-leaf__front {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+/* Reverso de la funda: liso, como la cara trasera de una hoja de álbum. */
+.flip-leaf__back {
+  transform: rotateY(180deg);
+  border-radius: 6px;
+  background: linear-gradient(to left, #2b2f3a, #232631);
+  box-shadow: inset 0 0 0 2px #3c4252;
+}
+
+@keyframes leaf-forward {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes leaf-back {
+  from {
+    transform: rotateY(-180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-leaf {
+    animation-duration: 1ms;
+  }
 }
