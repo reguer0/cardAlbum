@@ -3,7 +3,7 @@
 Aplicación web para buscar y ver cartas de Pokémon TCG. Consulta la API pública de pokemontcg.io y muestra las cartas en una cuadrícula con un buscador por nombre.
 
 ## Stack
-- Frontend: React 19.2 + TypeScript 6.0 + Vite 8 (`@vitejs/plugin-react`)
+- Frontend: React 19.2 + TypeScript 6.0 (strict) + Vite 8 (`@vitejs/plugin-react`)
 - Datos: API externa Pokémon TCG (`https://api.pokemontcg.io/v2/cards`). API key opcional en `VITE_POKEMON_TCG_API_KEY`.
 - Backend propio: ninguno todavía (sin Supabase ni API Java).
 - Lint: ESLint 10 (flat config) con `typescript-eslint`, `react-hooks` y `react-refresh`.
@@ -43,7 +43,7 @@ Aplicación web para buscar y ver cartas de Pokémon TCG. Consulta la API públi
 - No instales paquetes ni toques la configuración (ESLint, tsconfig, package.json, `.claude/`) sin pedirlo.
 - Si una comprobación falla, corrige la causa. Nunca la silencies (`any`, `@ts-ignore`, `eslint-disable`, borrar tests).
 - Si has tocado más de 3 ficheros, pasa el agente `revisor-codigo` antes de terminar.
-- No hagas commit: deja los cambios sin commitear para que el hook los verifique y el usuario los revise.
+- Al terminar cada tarea del plan, con `typecheck`, `lint` y `test` en verde: commit (`tipo(Tx.y): mensaje`) y push a `dev`. Nunca a `main`.
 - Termina siempre con este resumen:
   - **Hecho:** qué cambió (1-3 líneas)
   - **Ficheros:** lista con una frase por fichero
