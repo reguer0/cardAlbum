@@ -70,7 +70,8 @@ export type NewCard = { userId: string; albumId: string; slot: number; image: Bl
 /** Sube la foto y guarda la carta. Si la fila no se guarda, borra la foto para no dejarla huérfana. */
 export async function addCard({ userId, albumId, slot, image }: NewCard): Promise<AlbumCard> {
   const supabase = getSupabase()
-  const path = `${userId}/${albumId}/${crypto.randomUUID()}.jpg`
+  // Sin crypto.randomUUID: no existe fuera de HTTPS, p. ej. al probar desde el móvil por la IP local.
+  const path = `${userId}/${albumId}/${slot}-${Date.now()}.jpg`
 
   const upload = await supabase.storage.from(BUCKET).upload(path, image, { contentType: 'image/jpeg' })
   if (upload.error) throw new AlbumServiceError('No se ha podido subir la foto.', { cause: upload.error })

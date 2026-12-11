@@ -49,7 +49,7 @@ describe('addCard', () => {
     await addCard(newCard)
 
     expect(bucket.upload).toHaveBeenCalledWith(
-      expect.stringMatching(/^user-1\/album-1\/[\w-]+\.jpg$/),
+      expect.stringMatching(/^user-1\/album-1\/4-\d+\.jpg$/),
       newCard.image,
       { contentType: 'image/jpeg' },
     )
