@@ -37,3 +37,32 @@
   align-items: center;
   gap: 16px;
 }
+
+.card-slot--empty {
+  display: grid;
+  place-items: center;
+  font-size: 1.6em;
+  color: rgb(255 255 255 / 0.5);
+  cursor: pointer;
+}
+
+.card-slot--empty:hover,
+.card-slot--empty:focus-within {
+  background: rgb(255 255 255 / 0.14);
+  outline: 2px solid rgb(255 255 255 / 0.6);
+  outline-offset: 2px;
+}
+
+.card-slot--empty[aria-busy='true'] {
+  font-size: 0.8em;
+  cursor: progress;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

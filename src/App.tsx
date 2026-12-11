@@ -8,7 +8,7 @@ import { SearchPage } from './pages/SearchPage'
 
 function renderPrivateRoute(route: Exclude<Route, { name: 'search' }>, userId: string) {
   return route.name === 'album' ? (
-    <AlbumDetailPage key={route.albumId} albumId={route.albumId} />
+    <AlbumDetailPage key={route.albumId} userId={userId} albumId={route.albumId} />
   ) : (
     <AlbumsPage userId={userId} />
   )

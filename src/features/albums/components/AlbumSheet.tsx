@@ -4,9 +4,11 @@ import { CardSlot } from './CardSlot'
 type AlbumSheetProps = {
   page: AlbumPage
   imageUrls: Map<string, string>
+  uploadingSlot: number | null
+  onPickPhoto: (slot: number, file: File) => void
 }
 
-export function AlbumSheet({ page, imageUrls }: AlbumSheetProps) {
+export function AlbumSheet({ page, imageUrls, uploadingSlot, onPickPhoto }: AlbumSheetProps) {
   const pageNumber = page.index + 1
 
   return (
@@ -17,6 +19,8 @@ export function AlbumSheet({ page, imageUrls }: AlbumSheetProps) {
           slot={slot}
           label={`hueco ${position + 1} de la hoja ${pageNumber}`}
           imageUrl={slot.card ? imageUrls.get(slot.card.imagePath) : undefined}
+          isUploading={uploadingSlot === slot.slot}
+          onPickPhoto={(file) => onPickPhoto(slot.slot, file)}
         />
       ))}
     </section>
