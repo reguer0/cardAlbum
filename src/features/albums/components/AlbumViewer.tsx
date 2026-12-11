@@ -1,6 +1,6 @@
 import { useMediaQuery } from '../../../hooks/useMediaQuery'
 import { buildPages } from '../../../lib/buildPages'
-import { flipFaces, pagesInView, viewCount, type ViewLayout } from '../../../lib/spread'
+import { flipFaces, pagesInView, type ViewLayout } from '../../../lib/spread'
 import type { AlbumContents } from '../hooks/useAlbum'
 import { useAddCard } from '../hooks/useAddCard'
 import { usePageFlip } from '../hooks/usePageFlip'
@@ -20,9 +20,8 @@ type AlbumViewerProps = {
 export function AlbumViewer({ userId, albumId, contents, onCardAdded }: AlbumViewerProps) {
   const layout: ViewLayout = useMediaQuery(SPREAD_QUERY) ? 'spread' : 'single'
   const pages = buildPages(contents.cards)
-  const views = viewCount(pages.length, layout)
-  const { current, flip, canGoBack, canGoForward, turn, finishFlip } = usePageFlip(views)
-  const { addPhoto, uploadingSlot, uploadError } = useAddCard({ userId, albumId }, onCardAdded)
+  const { current, flip, canGoBack, canGoForward, turn, finishFlip } = usePageFlip(pages.length, layout)
+  const { addPhoto, uploadingSlot, uploadError } = useAddCard({ userId, albumId }, contents.cards, onCardAdded)
 
   const renderSheet = (index: number | null) => {
     const page = index === null ? undefined : pages.at(index)
@@ -38,9 +37,9 @@ export function AlbumViewer({ userId, albumId, contents, onCardAdded }: AlbumVie
     )
   }
 
-  const faces = flip ? flipFaces(current, flip.direction, layout) : null
+  const faces = flip ? flipFaces(flip.fromView, flip.direction, layout) : null
   const basePages = faces ? faces.base : pagesInView(current, layout)
-  const visiblePages = pagesInView(flip?.target ?? current, layout).filter((i) => i >= 0 && i < pages.length)
+  const visiblePages = pagesInView(flip?.targetView ?? current, layout).filter((i) => i >= 0 && i < pages.length)
 
   return (
     <div className="album-viewer">

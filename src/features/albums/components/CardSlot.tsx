@@ -6,10 +6,12 @@ type CardSlotProps = {
   label: string
   imageUrl: string | undefined
   isUploading: boolean
+  /** Hay otra subida en curso: no se puede elegir foto todavía. */
+  isLocked: boolean
   onPickPhoto: (file: File) => void
 }
 
-export function CardSlot({ slot, label, imageUrl, isUploading, onPickPhoto }: CardSlotProps) {
+export function CardSlot({ slot, label, imageUrl, isUploading, isLocked, onPickPhoto }: CardSlotProps) {
   if (slot.card) {
     return (
       <div className="card-slot">
@@ -32,7 +34,7 @@ export function CardSlot({ slot, label, imageUrl, isUploading, onPickPhoto }: Ca
         accept="image/*"
         className="visually-hidden"
         aria-label={`Añadir carta en el ${label}`}
-        disabled={isUploading}
+        disabled={isLocked}
         onChange={handleChange}
       />
       <span aria-hidden="true">{isUploading ? 'Subiendo…' : '+'}</span>

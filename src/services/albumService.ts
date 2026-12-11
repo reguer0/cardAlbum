@@ -1,3 +1,4 @@
+import { UserFacingError } from '../lib/errors'
 import type { Album, AlbumCard } from '../types/album'
 import type { Database } from '../types/database'
 import { getSupabase } from './supabaseClient'
@@ -12,12 +13,7 @@ const BUCKET = 'cards'
 const SIGNED_URL_TTL_SECONDS = 60 * 60
 const UNIQUE_VIOLATION = '23505'
 
-export class AlbumServiceError extends Error {
-  constructor(message: string, options?: ErrorOptions) {
-    super(message, options)
-    this.name = 'AlbumServiceError'
-  }
-}
+export class AlbumServiceError extends UserFacingError {}
 
 const toAlbum = (row: AlbumRow): Album => ({
   id: row.id,
@@ -86,10 +82,12 @@ export async function addCard({ userId, albumId, slot, image }: NewCard): Promis
     .single()
   if (!error) return toAlbumCard(data)
 
-  await supabase.storage.from(BUCKET).remove([path])
+  const removal = await supabase.storage.from(BUCKET).remove([path])
   const message =
     error.code === UNIQUE_VIOLATION ? 'Ese hueco ya tiene una carta.' : 'No se ha podido guardar la carta.'
-  throw new AlbumServiceError(message, { cause: error })
+  // Si tampoco se pudo borrar la foto, queda en `cause` para depurar: la limpieza definitiva es del servidor.
+  const cause = removal.error ? new AggregateError([error, removal.error], 'Foto huérfana en Storage') : error
+  throw new AlbumServiceError(message, { cause })
 }
 
 /** URLs firmadas (caducan en 1 hora) para mostrar fotos del bucket privado. */

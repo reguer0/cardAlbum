@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { flipFaces, pagesInView, viewCount } from './spread'
+import { firstPageOfView, flipFaces, pagesInView, viewCount, viewOfPage } from './spread'
 
 describe('viewCount', () => {
   it('en una hoja hay tantas vistas como hojas', () => {
@@ -29,5 +29,29 @@ describe('flipFaces', () => {
 
   it('en doble hoja, hacia atrás vuelve la hoja izquierda a la derecha', () => {
     expect(flipFaces(2, 'back', 'spread')).toEqual({ base: [1, 4], front: 2, back: 3 })
+  })
+})
+
+describe('viewOfPage y firstPageOfView', () => {
+  it('en doble hoja la hoja 0 está en la vista 0 y las hojas 3 y 4 en la vista 2', () => {
+    expect(viewOfPage(0, 'spread')).toBe(0)
+    expect(viewOfPage(3, 'spread')).toBe(2)
+    expect(viewOfPage(4, 'spread')).toBe(2)
+  })
+
+  it('son inversas para la primera hoja de cada vista', () => {
+    for (const view of [0, 1, 2, 3]) {
+      expect(viewOfPage(firstPageOfView(view, 'spread'), 'spread')).toBe(view)
+    }
+  })
+})
+
+describe('flipFaces en los bordes', () => {
+  it('en una hoja, hacia atrás vuelve la anterior encima de la actual', () => {
+    expect(flipFaces(2, 'back', 'single')).toEqual({ base: [2], front: 1, back: null })
+  })
+
+  it('en doble hoja, desde la vista 0 gira la primera hoja sobre la tapa interior', () => {
+    expect(flipFaces(0, 'forward', 'spread')).toEqual({ base: [-1, 2], front: 0, back: 1 })
   })
 })

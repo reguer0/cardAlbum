@@ -1,14 +1,12 @@
+import { UserFacingError } from './errors'
 export const MAX_IMAGE_WIDTH = 600
 export const JPEG_QUALITY = 0.85
+/** Por encima de esto decodificar la foto puede agotar la memoria de la pestaña. */
+export const MAX_INPUT_BYTES = 25 * 1024 * 1024
 
 type Size = { width: number; height: number }
 
-export class ImageResizeError extends Error {
-  constructor(message: string, options?: ErrorOptions) {
-    super(message, options)
-    this.name = 'ImageResizeError'
-  }
-}
+export class ImageResizeError extends UserFacingError {}
 
 export const isImageFile = (file: Blob): boolean => file.type.startsWith('image/')
 
@@ -40,6 +38,7 @@ function canvasToJpeg(canvas: HTMLCanvasElement): Promise<Blob> {
 /** Devuelve la foto como JPEG de 600 px de ancho como máximo, lista para subir. */
 export async function resizeImage(file: Blob): Promise<Blob> {
   if (!isImageFile(file)) throw new ImageResizeError('El fichero elegido no es una imagen.')
+  if (file.size > MAX_INPUT_BYTES) throw new ImageResizeError('La foto es demasiado grande (máximo 25 MB).')
 
   const bitmap = await decodeImage(file)
   const size = computeTargetSize(bitmap.width, bitmap.height)

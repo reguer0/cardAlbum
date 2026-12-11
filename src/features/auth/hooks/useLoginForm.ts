@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useForm } from '../../../hooks/useForm'
-import { toError } from '../../../lib/errors'
+import { toUserMessage } from '../../../lib/errors'
 import { signIn, signUp } from '../../../services/authService'
 import { validateCredentials, type Credentials } from '../validation'
 
@@ -25,7 +25,7 @@ export function useLoginForm() {
       if (needsEmailConfirmation) setFeedback({ kind: 'info', message: CONFIRM_EMAIL_MESSAGE })
       form.setField('password', '')
     } catch (error) {
-      setFeedback({ kind: 'error', message: toError(error).message })
+      setFeedback({ kind: 'error', message: toUserMessage(error, 'No se ha podido completar el acceso. Inténtalo de nuevo.') })
       form.setField('password', '')
     }
   }

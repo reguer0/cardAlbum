@@ -1,5 +1,6 @@
 import { useMutation } from '../../../hooks/useMutation'
 import { useForm } from '../../../hooks/useForm'
+import { toUserMessage } from '../../../lib/errors'
 import { createAlbum } from '../../../services/albumService'
 import { validateAlbumName, type AlbumNameValues } from '../validation'
 
@@ -17,5 +18,5 @@ export function useCreateAlbumForm(onCreated: () => void) {
     },
   })
 
-  return { ...form, submitError: error?.message }
+  return { ...form, submitError: error ? toUserMessage(error, 'No se ha podido crear el álbum.') : undefined }
 }

@@ -1,42 +1,32 @@
 import { AlbumViewer, useAlbum } from '../features/albums'
+import { toUserMessage } from '../lib/errors'
 import { routeToHash } from '../lib/route'
 
 type AlbumDetailPageProps = { userId: string; albumId: string }
 
+const LOAD_ERROR = 'No se ha podido cargar el álbum.'
+
 export function AlbumDetailPage({ userId, albumId }: AlbumDetailPageProps) {
   const { data, error, reload } = useAlbum(albumId)
-  const backLink = <a href={routeToHash({ name: 'albums' })}>← Mis álbumes</a>
+  const errorMessage = error ? <p role="alert">{toUserMessage(error, LOAD_ERROR)}</p> : null
 
-  if (error) {
-    return (
-      <main>
-        {backLink}
-        <p role="alert">{error.message}</p>
-      </main>
-    )
-  }
-  if (!data) {
-    return (
-      <main>
-        {backLink}
-        <p>Abriendo álbum…</p>
-      </main>
-    )
-  }
-  if (!data.album) {
-    return (
-      <main>
-        {backLink}
-        <p>Este álbum no existe o no es tuyo.</p>
-      </main>
-    )
-  }
+  // Si falla una recarga se mantiene el visor con los datos anteriores y el aviso encima.
+  const content = !data ? (
+    (errorMessage ?? <p>Abriendo álbum…</p>)
+  ) : !data.album ? (
+    <p>Este álbum no existe o no es tuyo.</p>
+  ) : (
+    <>
+      <h2>{data.album.name}</h2>
+      {errorMessage}
+      <AlbumViewer userId={userId} albumId={albumId} contents={data} onCardAdded={reload} />
+    </>
+  )
 
   return (
     <main>
-      {backLink}
-      <h2>{data.album.name}</h2>
-      <AlbumViewer userId={userId} albumId={albumId} contents={data} onCardAdded={reload} />
+      <a href={routeToHash({ name: 'albums' })}>← Mis álbumes</a>
+      {content}
     </main>
   )
 }

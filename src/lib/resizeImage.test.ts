@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ImageResizeError, computeTargetSize, isImageFile, resizeImage } from './resizeImage'
+import { ImageResizeError, MAX_INPUT_BYTES, computeTargetSize, isImageFile, resizeImage } from './resizeImage'
 
 describe('computeTargetSize', () => {
   it('reduce al ancho máximo manteniendo la proporción', () => {
@@ -30,5 +30,11 @@ describe('resizeImage', () => {
     const pdf = new Blob(['%PDF'], { type: 'application/pdf' })
 
     await expect(resizeImage(pdf)).rejects.toThrow(ImageResizeError)
+  })
+
+  it('rechaza una foto de más de 25 MB antes de decodificarla', async () => {
+    const huge = new Blob([new Uint8Array(MAX_INPUT_BYTES + 1)], { type: 'image/png' })
+
+    await expect(resizeImage(huge)).rejects.toThrow('demasiado grande')
   })
 })

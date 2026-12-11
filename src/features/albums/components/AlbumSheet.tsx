@@ -20,6 +20,7 @@ export function AlbumSheet({ page, imageUrls, uploadingSlot, onPickPhoto }: Albu
           label={`hueco ${position + 1} de la hoja ${pageNumber}`}
           imageUrl={slot.card ? imageUrls.get(slot.card.imagePath) : undefined}
           isUploading={uploadingSlot === slot.slot}
+          isLocked={uploadingSlot !== null}
           onPickPhoto={(file) => onPickPhoto(slot.slot, file)}
         />
       ))}

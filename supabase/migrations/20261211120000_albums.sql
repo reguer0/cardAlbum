@@ -79,7 +79,8 @@ on conflict (id) do update set
 create policy "cards_storage_select_own" on storage.objects
   for select to authenticated
   using (bucket_id = 'cards' and (storage.foldername(name))[1] = (select auth.uid())::text);
--- Solo se sube a <propio uid>/<álbum propio>/<fichero>.
+-- Solo se sube a <propio uid>/<álbum propio>/<fichero>, y como mucho 900 fotos por álbum
+-- (los mismos huecos que admite album_cards), para que no se pueda llenar el bucket sin límite.
 create policy "cards_storage_insert_own" on storage.objects
   for insert to authenticated
   with check (
@@ -91,6 +92,10 @@ create policy "cards_storage_insert_own" on storage.objects
       where a.id::text = (storage.foldername(name))[2]
         and a.user_id = (select auth.uid())
     )
+    and (
+      select count(*) from storage.objects o
+      where o.bucket_id = 'cards' and o.name like (storage.foldername(name))[1] || '/' || (storage.foldername(name))[2] || '/%'
+    ) < 900
   );
 create policy "cards_storage_delete_own" on storage.objects
   for delete to authenticated

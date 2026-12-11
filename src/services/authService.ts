@@ -1,12 +1,8 @@
+import { UserFacingError } from '../lib/errors'
 import type { Session } from '@supabase/supabase-js'
 import { getSupabase } from './supabaseClient'
 
-export class AuthError extends Error {
-  constructor(message: string, options?: ErrorOptions) {
-    super(message, options)
-    this.name = 'AuthError'
-  }
-}
+export class AuthError extends UserFacingError {}
 
 // Mensajes genéricos a propósito: no revelan si un email ya tiene cuenta.
 const SIGN_IN_ERROR = 'Email o contraseña incorrectos.'

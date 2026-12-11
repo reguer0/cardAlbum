@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from '../features/auth'
-import { toError } from '../lib/errors'
+import { toUserMessage } from '../lib/errors'
 
 export const Header = () => {
   const { state, signOut } = useAuth()
@@ -8,7 +8,7 @@ export const Header = () => {
 
   const handleSignOut = () => {
     setSignOutError(null)
-    signOut().catch((error: unknown) => setSignOutError(toError(error).message))
+    signOut().catch((error: unknown) => setSignOutError(toUserMessage(error, 'No se ha podido cerrar la sesión.')))
   }
 
   return (
