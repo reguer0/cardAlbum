@@ -14,6 +14,9 @@ export const Header = () => {
   return (
     <header>
       <h1>CARD ALBUM</h1>
+      <nav aria-label="Secciones">
+        <a href="#/albumes">Álbumes</a> <a href="#/buscar">Buscar cartas</a>
+      </nav>
       {state.status === 'signedIn' && (
         <div>
           <span>{state.email}</span>
