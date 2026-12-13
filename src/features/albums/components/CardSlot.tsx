@@ -1,5 +1,6 @@
 import type { ChangeEvent } from 'react'
 import type { PageSlot } from '../../../lib/buildPages'
+import type { ZoomedCard } from './CardZoom'
 
 type CardSlotProps = {
   slot: PageSlot
@@ -9,13 +10,25 @@ type CardSlotProps = {
   /** Hay otra subida en curso: no se puede elegir foto todavía. */
   isLocked: boolean
   onPickPhoto: (file: File) => void
+  onOpenCard: (card: ZoomedCard) => void
 }
 
-export function CardSlot({ slot, label, imageUrl, isUploading, isLocked, onPickPhoto }: CardSlotProps) {
+export function CardSlot({ slot, label, imageUrl, isUploading, isLocked, onPickPhoto, onOpenCard }: CardSlotProps) {
   if (slot.card) {
     return (
       <div className="card-slot">
-        {imageUrl ? <img src={imageUrl} alt={`Carta del ${label}`} loading="lazy" /> : <span>Sin foto</span>}
+        {imageUrl ? (
+          <button
+            type="button"
+            className="card-slot__open"
+            aria-label={`Ver de cerca la carta del ${label}`}
+            onClick={() => onOpenCard({ imageUrl, alt: `Carta del ${label}` })}
+          >
+            <img src={imageUrl} alt="" loading="lazy" />
+          </button>
+        ) : (
+          <span>Sin foto</span>
+        )}
       </div>
     )
   }

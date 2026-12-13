@@ -292,3 +292,143 @@
     animation-duration: 1ms;
   }
 }
+
+/* ---------- Carta ampliada ---------- */
+
+/* El hueco con carta es un botón sin el aspecto de botón de plástico del tema. */
+.card-slot__open {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+/* Anula solo lo que cambian los estados de `button` en index.css, sin tocar el outline del foco. */
+.card-slot__open:hover:not(:disabled),
+.card-slot__open:active:not(:disabled) {
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.card-slot__open:focus-visible {
+  outline: 3px dashed var(--highlight);
+  outline-offset: -4px;
+}
+
+/* El diálogo ocupa toda la pantalla: un clic fuera de la carta cae en él y lo cierra. */
+.card-zoom {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  border: none;
+  background: transparent;
+  perspective: 1400px;
+}
+
+/* Solo abierto: el `display: none` del diálogo cerrado viene del navegador y no hay que pisarlo. */
+.card-zoom[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.card-zoom::backdrop {
+  background: rgb(10 12 24 / 0.78);
+  backdrop-filter: blur(4px);
+}
+
+/* Proporción de carta (63 × 88) limitada por el alto y por el ancho de la pantalla. */
+.card-zoom__card {
+  position: relative;
+  container-type: size;
+  height: min(70vh, 640px, calc(85vw * 88 / 63));
+  aspect-ratio: 63 / 88;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.45, 0.05, 0.25, 1);
+  animation: card-zoom-in 350ms ease-out;
+}
+
+.card-zoom__card--back {
+  transform: rotateY(180deg);
+}
+
+.card-zoom__face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4.5% / 3.2%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.55);
+}
+
+/* Reverso genérico propio: rayos de colores, marco de cartulina y el emblema de la app. */
+.card-zoom__reverse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5cqh;
+  border: 5cqw solid var(--manila);
+  background:
+    radial-gradient(circle, transparent 35%, rgb(0 0 0 / 0.35)),
+    repeating-conic-gradient(var(--accent-purple) 0 10deg, var(--dymo-blue) 10deg 20deg);
+  transform: rotateY(180deg);
+}
+
+.card-zoom__emblem {
+  display: grid;
+  place-items: center;
+  width: 46cqw;
+  aspect-ratio: 1;
+  font: 900 18cqw / 1 var(--font-display);
+  color: var(--button-face);
+  -webkit-text-stroke: 0.6cqw var(--ink);
+  text-shadow: 1cqw 1cqw 0 var(--accent-pink);
+  background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--accent-teal) 60%, #0d6b63);
+  border: 1.6cqw solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.6cqw var(--button-face);
+}
+
+.card-zoom__brand {
+  font: 900 7cqw / 1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--button-face);
+  -webkit-text-stroke: 0.3cqw var(--ink);
+  text-shadow: 0.8cqw 0.8cqw 0 var(--accent-pink);
+}
+
+.card-zoom__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+@keyframes card-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-zoom__card {
+    transition: none;
+    animation: none;
+  }
+}

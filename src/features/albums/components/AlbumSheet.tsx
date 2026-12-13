@@ -1,14 +1,16 @@
 import type { AlbumPage } from '../../../lib/buildPages'
 import { CardSlot } from './CardSlot'
+import type { ZoomedCard } from './CardZoom'
 
 type AlbumSheetProps = {
   page: AlbumPage
   imageUrls: Map<string, string>
   uploadingSlot: number | null
   onPickPhoto: (slot: number, file: File) => void
+  onOpenCard: (card: ZoomedCard) => void
 }
 
-export function AlbumSheet({ page, imageUrls, uploadingSlot, onPickPhoto }: AlbumSheetProps) {
+export function AlbumSheet({ page, imageUrls, uploadingSlot, onPickPhoto, onOpenCard }: AlbumSheetProps) {
   const pageNumber = page.index + 1
 
   return (
@@ -22,6 +24,7 @@ export function AlbumSheet({ page, imageUrls, uploadingSlot, onPickPhoto }: Albu
           isUploading={uploadingSlot === slot.slot}
           isLocked={uploadingSlot !== null}
           onPickPhoto={(file) => onPickPhoto(slot.slot, file)}
+          onOpenCard={onOpenCard}
         />
       ))}
     </section>

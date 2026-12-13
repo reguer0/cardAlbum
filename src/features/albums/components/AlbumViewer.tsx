@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useMediaQuery } from '../../../hooks/useMediaQuery'
 import { buildPages } from '../../../lib/buildPages'
 import { flipFaces, pagesInView, type ViewLayout } from '../../../lib/spread'
@@ -5,6 +6,7 @@ import type { AlbumContents } from '../hooks/useAlbum'
 import { useAddCard } from '../hooks/useAddCard'
 import { usePageFlip } from '../hooks/usePageFlip'
 import { AlbumSheet } from './AlbumSheet'
+import { CardZoom, type ZoomedCard } from './CardZoom'
 import { FlipStage } from './FlipStage'
 import './viewer.css'
 
@@ -22,6 +24,7 @@ export function AlbumViewer({ userId, albumId, contents, onCardAdded }: AlbumVie
   const pages = buildPages(contents.cards)
   const { current, flip, canGoBack, canGoForward, turn, finishFlip } = usePageFlip(pages.length, layout)
   const { addPhoto, uploadingSlot, uploadError } = useAddCard({ userId, albumId }, contents.cards, onCardAdded)
+  const [zoomedCard, setZoomedCard] = useState<ZoomedCard | null>(null)
 
   const renderSheet = (index: number | null) => {
     const page = index === null ? undefined : pages.at(index)
@@ -33,6 +36,7 @@ export function AlbumViewer({ userId, albumId, contents, onCardAdded }: AlbumVie
         imageUrls={contents.imageUrls}
         uploadingSlot={uploadingSlot}
         onPickPhoto={(slot, file) => void addPhoto(slot, file)}
+        onOpenCard={setZoomedCard}
       />
     )
   }
@@ -70,6 +74,7 @@ export function AlbumViewer({ userId, albumId, contents, onCardAdded }: AlbumVie
           Siguiente →
         </button>
       </nav>
+      {zoomedCard && <CardZoom card={zoomedCard} onClose={() => setZoomedCard(null)} />}
     </div>
   )
 }
