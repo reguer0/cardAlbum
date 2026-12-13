@@ -14,6 +14,15 @@
   --manila: #f2d98d;
   --manila-dark: #d9b85c;
 
+  /* Carpeta de fundas: hoja de vinilo oscuro y bolsillos de plástico. */
+  --binder: #22283a;
+  --binder-blank: #1a1f2e;
+  --binder-edge: #3a4360;
+  --binder-stitch: rgb(255 255 255 / 0.16);
+  --sleeve: rgb(255 255 255 / 0.06);
+  --sleeve-edge: rgb(255 255 255 / 0.22);
+  --sleeve-shine: rgb(255 255 255 / 0.2);
+
   /* Tinta y acentos */
   --ink: #1d2a4a;
   --ink-soft: #4a5468;
