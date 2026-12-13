@@ -23,9 +23,9 @@ Plan completo: https://claude.ai/artifact/ShQuHQtzoSbgrHf7yMyzet
 
 ## 3. Diseño visual (tarea nueva, no estaba en el plan)
 - [ ] Estilo común para toda la app: cabecera y navegación, login/registro, botones, mensajes de error y de carga, página del buscador.
-- [ ] Sustituir `src/index.css` (plantilla de Vite) por variables de color propias.
+- [x] Sustituir `src/index.css` (plantilla de Vite) por variables de color propias.
 - [ ] Hacer que `albums.css` y `viewer.css` usen esas variables (ahora tienen colores fijos y desentonan en modo claro).
-- [ ] Borrar `src/App.css` (plantilla de Vite, no se importa).
+- [x] Borrar `src/App.css` (plantilla de Vite, no se importa).
 
 ## 4. Mejoras técnicas
 - [ ] Regenerar los tipos con la CLI y sustituir los escritos a mano:

@@ -1,111 +1,393 @@
+/* Tema «carpeta de coleccionista de los 90»: cartón kraft, libreta rayada,
+   etiquetas Dymo, pósits y botones de plástico. Solo fuentes del sistema. */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Superficies */
+  --kraft: #c9a26b;
+  --kraft-dark: #a47d48;
+  --kraft-fiber: rgb(92 62 24 / 0.08);
+  --paper: #fdfaf0;
+  --paper-rule: #a9c8e8;
+  --paper-margin: #e0525a;
+  --tape: rgb(246 236 196 / 0.9);
+  --postit: #fff27a;
+  --manila: #f2d98d;
+  --manila-dark: #d9b85c;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Tinta y acentos */
+  --ink: #1d2a4a;
+  --ink-soft: #4a5468;
+  --dymo-red: #c8202f;
+  --dymo-blue: #1f4fa8;
+  --highlight: #fff36b;
+  --accent-pink: #ff4fa3;
+  --accent-teal: #17a89b;
+  --accent-purple: #7b3fbf;
+  --button-face: #ffd23f;
+  --button-face-hover: #ffe066;
+  --pin: #d6262b;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  /* Relieve */
+  --shadow-hard: 4px 4px 0 var(--ink);
+  --shadow-soft: 2px 4px 6px rgb(0 0 0 / 0.25);
+  --bevel: inset -3px -3px 0 rgb(0 0 0 / 0.18), inset 3px 3px 0 rgb(255 255 255 / 0.55);
+
+  /* Tipografía */
+  --font-body: 'Trebuchet MS', 'Lucida Grande', Verdana, sans-serif;
+  --font-display: 'Arial Black', 'Arial Bold', Gadget, Impact, sans-serif;
+  --font-type: 'Courier New', Courier, 'Nimbus Mono PS', monospace;
+  --font-hand: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive;
+
+  --rule-height: 1.75rem;
+  --paper-gutter: 4.2rem;
+
+  color-scheme: light;
+  font: 17px/1.5 var(--font-body);
+  color: var(--ink);
+  background-color: var(--kraft);
+  /* Fibras y motas del cartón, sin imágenes. */
+  background-image:
+    repeating-radial-gradient(circle at 17% 32%, var(--kraft-fiber) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(115deg, var(--kraft-fiber) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(25deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 13px);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-height: 100svh;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+::selection {
+  background: var(--highlight);
+  color: var(--ink);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+#root {
+  box-sizing: border-box;
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+
+main {
+  padding: 1.5rem;
 }
+
 p {
+  margin: 0.5rem 0;
+}
+
+a {
+  color: var(--dymo-blue);
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration-style: wavy;
+  text-decoration-color: var(--accent-pink);
+}
+
+a:focus-visible {
+  outline: 3px dashed var(--accent-pink);
+  outline-offset: 3px;
+}
+
+/* ---------- Cabecera: pegatina + pestañas de separador ---------- */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.5rem 1.5rem 0;
+  border-bottom: 6px solid var(--manila-dark);
+}
+
+header h1 {
+  margin: 0 0 1rem;
+  padding: 0.2rem 1rem;
+  font: 900 clamp(1.8rem, 6vw, 3.2rem) / 1.1 var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--button-face);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 4px 4px 0 var(--accent-pink);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  transform: rotate(-2deg);
+}
+
+header nav {
+  display: flex;
+  gap: 0.4rem;
+  align-self: flex-end;
+}
+
+header nav a {
+  display: inline-block;
+  padding: 0.5rem 1.1rem 0.4rem;
+  font: 900 0.9rem var(--font-display);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--manila);
+  border: 2px solid var(--ink);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  transition: transform 120ms ease-out;
+}
+
+header nav a:nth-child(2) {
+  background: #bfe3dc;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  transform: translateY(-4px);
+}
+
+header > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font: 0.85rem var(--font-type);
+}
+
+header > div span {
+  padding: 0.2rem 0.5rem;
+  background: var(--paper);
+  border: 1px dashed var(--ink-soft);
+}
+
+header > div button {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+}
+
+/* ---------- Títulos: cinta de carrocero escrita a rotulador ---------- */
+
+h2 {
+  display: inline-block;
+  margin: 0.5rem 0 1rem;
+  padding: 0.2rem 1rem;
+  font: 900 1.4rem / 1.2 var(--font-display);
+  color: var(--ink);
+  background: var(--tape);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  transform: rotate(-1deg);
+}
+
+/* ---------- Formularios: hoja de libreta con anillas ---------- */
+
+form {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  max-width: 28rem;
+  margin: 1.5rem auto;
+  padding: var(--rule-height) 1.5rem var(--rule-height) var(--paper-gutter);
+  line-height: var(--rule-height);
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(var(--paper-gutter) - 1rem),
+      var(--paper-margin) calc(var(--paper-gutter) - 1rem),
+      var(--paper-margin) calc(var(--paper-gutter) - 1rem + 2px),
+      transparent calc(var(--paper-gutter) - 1rem + 2px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--paper) 0 calc(var(--rule-height) - 1px),
+      var(--paper-rule) calc(var(--rule-height) - 1px) var(--rule-height)
+    );
+  box-shadow: 4px 6px 0 rgb(0 0 0 / 0.2);
+  transform: rotate(-0.5deg);
+}
+
+/* Agujeros de anilla: dejan ver el cartón de debajo. */
+form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.8rem;
+  width: 1.2rem;
+  background: radial-gradient(circle, var(--kraft-dark) 0 0.42rem, transparent 0.47rem) center 1rem / 1.2rem 4.5rem repeat-y;
+}
+
+/* Etiqueta Dymo: plástico de color con letras en relieve. */
+form label {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  font: bold 0.8rem / 1.2 var(--font-type);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #fff;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.45), 0 -1px 0 rgb(255 255 255 / 0.2);
+  background-color: var(--dymo-red);
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.2), transparent 45%, rgb(0 0 0 / 0.15));
+  border-radius: 2px;
+  box-shadow: 1px 2px 2px rgb(0 0 0 / 0.3);
+  transform: rotate(-1.5deg);
+}
+
+form label:nth-of-type(even) {
+  background-color: var(--dymo-blue);
+  transform: rotate(1deg);
+}
+
+/* Texto a máquina sobre el papel; al enfocarlo, subrayado fluorescente. */
+input:not([type='file']) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.2rem 0.4rem;
+  font: 1.05rem var(--font-type);
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed var(--ink-soft);
+  border-radius: 0;
+}
+
+input:not([type='file'])::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+input:not([type='file']):focus-visible {
+  outline: none;
+  border-bottom: 2px solid var(--ink);
+  background: linear-gradient(transparent 50%, var(--highlight) 50%, var(--highlight) 92%, transparent 92%);
+}
+
+input[aria-invalid='true'] {
+  border-bottom-color: var(--paper-margin);
+}
+
+/* ---------- Botones: plástico grueso con bisel que se hunde ---------- */
+
+button {
+  padding: 0.5rem 1.1rem;
+  font: 900 0.9rem / 1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  background: var(--button-face);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: var(--bevel), var(--shadow-hard);
+  cursor: pointer;
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out;
+}
+
+button:hover:not(:disabled) {
+  background: var(--button-face-hover);
+}
+
+button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: inset 3px 3px 0 rgb(0 0 0 / 0.18), 1px 1px 0 var(--ink);
+}
+
+button:focus-visible {
+  outline: 3px dashed var(--accent-pink);
+  outline-offset: 4px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+form button[type='submit'] {
+  margin-top: 0.8rem;
+}
+
+/* Acción secundaria dentro de un formulario: nota a boli en el margen. */
+form button[type='button'] {
+  padding: 0;
+  font: 0.95rem var(--font-hand);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--dymo-blue);
+  background: none;
+  border: none;
+  box-shadow: none;
+  text-decoration: underline wavy var(--accent-pink);
+  text-underline-offset: 4px;
+}
+
+form button[type='button']:hover:not(:disabled) {
+  background: none;
+  color: var(--accent-purple);
+}
+
+/* ---------- Mensajes ---------- */
+
+/* Error de un campo: corrección en boli rojo. */
+p[id$='-error'] {
   margin: 0;
+  font: 0.9rem var(--font-hand);
+  color: var(--dymo-red);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
+p[id$='-error']::before {
+  content: '✗ ';
+}
+
+/* Error general: pósit con chincheta. */
+[role='alert'] {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 22rem;
+  margin: 1rem 0;
+  padding: 1.1rem 1rem 0.8rem;
+  font: 1rem / 1.4 var(--font-hand);
+  color: var(--ink);
+  background: var(--postit);
+  border-bottom-right-radius: 24px 8px;
+  box-shadow: var(--shadow-soft);
+  transform: rotate(1.2deg);
+}
+
+[role='alert']::before {
+  content: '';
+  position: absolute;
+  top: -0.35rem;
+  left: 50%;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff8a8a, var(--pin) 60%, #7a1015);
+  box-shadow: 1px 2px 2px rgb(0 0 0 / 0.35);
+  translate: -50%;
+}
+
+/* Aviso informativo: sello de tinta azul. */
+[role='status'] {
+  margin: 0.8rem 0;
+  padding: 0.4rem 0.7rem;
+  font: bold 0.85rem / 1.4 var(--font-type);
+  text-transform: uppercase;
+  color: var(--dymo-blue);
+  border: 2px solid var(--dymo-blue);
   border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  transform: rotate(-1.5deg);
 }
