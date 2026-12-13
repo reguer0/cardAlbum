@@ -4,7 +4,7 @@ Lo que queda pendiente tras implementar la feature de álbumes (T0.1–T4.2, ram
 Plan completo: https://claude.ai/artifact/ShQuHQtzoSbgrHf7yMyzet
 
 ## 1. Bloqueado: necesita acción del usuario
-- [ ] Crear dos usuarios de prueba ya confirmados en Supabase (Authentication → Users → Add user, con *Auto Confirm*):
+- [x] Crear dos usuarios de prueba ya confirmados en Supabase (Authentication → Users → Add user, con *Auto Confirm*):
   - `prueba1@cardalbum.test`
   - `prueba2@cardalbum.test`
 - [ ] Ajustes del panel de Supabase:
