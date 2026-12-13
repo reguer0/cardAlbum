@@ -26,6 +26,7 @@
 .card-slot {
   position: relative;
   box-sizing: border-box;
+  color: var(--paper);
   aspect-ratio: 63 / 88;
   border-radius: 4px;
   overflow: hidden;
@@ -69,7 +70,7 @@
   display: grid;
   place-items: center;
   font: 900 1.8em var(--font-display);
-  color: var(--sleeve-edge);
+  color: var(--paper-rule);
   cursor: pointer;
 }
 

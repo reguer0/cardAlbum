@@ -40,7 +40,7 @@
 }
 
 .album-cover:focus-visible {
-  outline: 3px dashed var(--accent-pink);
+  outline: 3px dashed var(--ink);
   outline-offset: 4px;
 }
 
@@ -63,7 +63,7 @@
 
 .album-cover__date {
   font: 0.8rem var(--font-type);
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .book-icon {
@@ -107,4 +107,10 @@
 
 .create-album > p {
   flex-basis: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-cover {
+    transition: none;
+  }
 }

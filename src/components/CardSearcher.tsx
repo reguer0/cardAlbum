@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './cards.css'
 
 type CardSearcherProps = {
   onSearch: (term: string) => void;
@@ -12,7 +13,7 @@ export const CardSearcher = ({ onSearch }: CardSearcherProps) => {
     };
 
   return (
-    <div>
+    <div className="card-searcher">
       <input 
         type="text" 
         placeholder="Search for a card..." 

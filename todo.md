@@ -22,7 +22,7 @@ Plan completo: https://claude.ai/artifact/ShQuHQtzoSbgrHf7yMyzet
 - [ ] **T5.1** Probar desde el móvil (http://192.168.1.40:5173 con `npm run dev -- --host`): subir foto con la cámara, deslizar hojas, ver la animación. Actualizar la fila T5.1 en el doc del plan.
 
 ## 3. Diseño visual (tarea nueva, no estaba en el plan)
-- [ ] Estilo común para toda la app: cabecera y navegación, login/registro, botones, mensajes de error y de carga, página del buscador.
+- [x] Estilo común para toda la app: cabecera y navegación, login/registro, botones, mensajes de error y de carga, página del buscador.
 - [x] Sustituir `src/index.css` (plantilla de Vite) por variables de color propias.
 - [x] Hacer que `albums.css` y `viewer.css` usen esas variables (ahora tienen colores fijos y desentonan en modo claro).
 - [x] Borrar `src/App.css` (plantilla de Vite, no se importa).

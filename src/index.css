@@ -92,7 +92,7 @@ p {
 }
 
 a {
-  color: var(--dymo-blue);
+  color: var(--ink);
   font-weight: bold;
 }
 
@@ -102,7 +102,7 @@ a:hover {
 }
 
 a:focus-visible {
-  outline: 3px dashed var(--accent-pink);
+  outline: 3px dashed var(--ink);
   outline-offset: 3px;
 }
 
@@ -259,7 +259,7 @@ form label:nth-of-type(even) {
 }
 
 /* Texto a máquina sobre el papel; al enfocarlo, subrayado fluorescente. */
-input:not([type='file']) {
+input:is(:not([type]), [type='text'], [type='email'], [type='password'], [type='search']) {
   box-sizing: border-box;
   width: 100%;
   padding: 0.2rem 0.4rem;
@@ -271,19 +271,20 @@ input:not([type='file']) {
   border-radius: 0;
 }
 
-input:not([type='file'])::placeholder {
+input:is(:not([type]), [type='text'], [type='email'], [type='password'], [type='search'])::placeholder {
   color: var(--ink-soft);
   opacity: 0.7;
   font-style: italic;
 }
 
-input:not([type='file']):focus-visible {
+input:is(:not([type]), [type='text'], [type='email'], [type='password'], [type='search']):focus-visible {
   outline: none;
   border-bottom: 2px solid var(--ink);
   background: linear-gradient(transparent 50%, var(--highlight) 50%, var(--highlight) 92%, transparent 92%);
 }
 
-input[aria-invalid='true'] {
+input[aria-invalid='true'],
+input[aria-invalid='true']:focus-visible {
   border-bottom-color: var(--paper-margin);
 }
 
@@ -315,7 +316,7 @@ button:active:not(:disabled) {
 }
 
 button:focus-visible {
-  outline: 3px dashed var(--accent-pink);
+  outline: 3px dashed var(--ink);
   outline-offset: 4px;
 }
 
@@ -358,7 +359,7 @@ p[id$='-error'] {
 }
 
 p[id$='-error']::before {
-  content: '✗ ';
+  content: '✗ ' / '';
 }
 
 /* Error general: pósit con chincheta. */
@@ -399,4 +400,11 @@ p[id$='-error']::before {
   border: 2px solid var(--dymo-blue);
   border-radius: 4px;
   transform: rotate(-1.5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav a,
+  button {
+    transition: none;
+  }
 }
