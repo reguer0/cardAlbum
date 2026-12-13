@@ -290,7 +290,9 @@ input[aria-invalid='true']:focus-visible {
 
 /* ---------- Botones: plástico grueso con bisel que se hunde ---------- */
 
-button {
+/* .link-button: un enlace de navegación con aspecto de botón. */
+button,
+.link-button {
   padding: 0.5rem 1.1rem;
   font: 900 0.9rem / 1.2 var(--font-display);
   text-transform: uppercase;
@@ -306,16 +308,19 @@ button {
     box-shadow 80ms ease-out;
 }
 
-button:hover:not(:disabled) {
+button:hover:not(:disabled),
+.link-button:hover {
   background: var(--button-face-hover);
 }
 
-button:active:not(:disabled) {
+button:active:not(:disabled),
+.link-button:active {
   transform: translate(3px, 3px);
   box-shadow: inset 3px 3px 0 rgb(0 0 0 / 0.18), 1px 1px 0 var(--ink);
 }
 
-button:focus-visible {
+button:focus-visible,
+.link-button:focus-visible {
   outline: 3px dashed var(--ink);
   outline-offset: 4px;
 }
@@ -324,6 +329,13 @@ button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
   filter: grayscale(0.6);
+}
+
+.link-button {
+  display: block;
+  width: fit-content;
+  margin-bottom: 1rem;
+  text-decoration: none;
 }
 
 form button[type='submit'] {
@@ -404,7 +416,8 @@ p[id$='-error']::before {
 
 @media (prefers-reduced-motion: reduce) {
   header nav a,
-  button {
+  button,
+  .link-button {
     transition: none;
   }
 }

@@ -25,7 +25,7 @@ export function AlbumDetailPage({ userId, albumId }: AlbumDetailPageProps) {
 
   return (
     <main>
-      <a href={routeToHash({ name: 'albums' })}>← Mis álbumes</a>
+      <a className="link-button" href={routeToHash({ name: 'albums' })}>← Mis álbumes</a>
       {content}
     </main>
   )
