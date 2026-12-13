@@ -30,6 +30,8 @@ Plan completo: https://claude.ai/artifact/ShQuHQtzoSbgrHf7yMyzet
 ## 4. Mejoras técnicas
 - [ ] Regenerar los tipos con la CLI y sustituir los escritos a mano:
   `npx supabase gen types typescript --project-id xeocyqhowbvusdkmtqxx > src/types/database.ts`
+- [ ] Storage: el recuento de `private.count_own_album_photos` no usa índice (añadir un filtro `like '<uid>/<álbum>/%'` en una migración nueva).
+- [ ] Storage: el tope de 900 fotos por álbum no es atómico (subidas en paralelo) y no hay límite de álbumes por usuario, así que el bucket puede crecer sin tope.
 - [ ] Limpieza en el servidor de fotos huérfanas en Storage (si falla el borrado tras un insert fallido, la foto se queda).
 - [ ] Tests de hooks y componentes con Testing Library (es una dependencia nueva: pedir aprobación antes).
 - [ ] Funciones aún no previstas: borrar o mover una carta, renombrar o borrar un álbum, elegir foto de portada (la columna `cover_path` ya existe).
