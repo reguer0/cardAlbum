@@ -18,8 +18,8 @@ type FlipStageProps = {
 export function FlipStage({ layout, base, leaf, onTurn, onFlipEnd }: FlipStageProps) {
   const swipeHandlers = useSwipe(onTurn)
 
-  // Solo cuenta la animación de la propia hoja, no las de su contenido.
-  const handleLeafAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
+  // Solo cuenta la animación del propio giro, no las de su contenido.
+  const handleTurnAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) onFlipEnd()
   }
 
@@ -39,13 +39,17 @@ export function FlipStage({ layout, base, leaf, onTurn, onFlipEnd }: FlipStagePr
       {base}
       {leaf && (
         <div
-          className={`flip-leaf flip-leaf--${leaf.direction}`}
+          className={`flip-turn flip-turn--${leaf.direction}`}
           ref={listenAnimationCancel}
-          onAnimationEnd={handleLeafAnimationEnd}
+          onAnimationEnd={handleTurnAnimationEnd}
           inert
         >
-          <div className="flip-leaf__face flip-leaf__front">{leaf.front}</div>
-          <div className="flip-leaf__face flip-leaf__back">{leaf.back}</div>
+          <div className="flip-shadow flip-shadow--right" />
+          <div className="flip-shadow flip-shadow--left" />
+          <div className="flip-leaf">
+            <div className="flip-leaf__face flip-leaf__front">{leaf.front}</div>
+            <div className="flip-leaf__face flip-leaf__back">{leaf.back}</div>
+          </div>
         </div>
       )}
     </div>
